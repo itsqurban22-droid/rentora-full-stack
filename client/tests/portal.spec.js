@@ -1,0 +1,78 @@
+import { test, expect } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+
+const origin = 'http://127.0.0.1:5174'
+const button = (page, name) => page.getByRole('button', { name, exact: true })
+const menu = (page, text) => page.getByRole('navigation').getByText(text, { exact: true })
+const password = 'Portal tenant test'
+test('invite a tenant, download receipt, resolve a complaint and manage access', async ({ page, browser }) => {
+  test.setTimeout(90000)
+  const post = async (path, data) => {
+    const res = await page.request.post('/api/' + path, { headers: { Origin: origin }, data })
+    expect(res.ok()).toBeTruthy()
+    return (await res.json()).property
+  }
+  await post('auth/register', { name: 'Landlord', email: 'private@example.com', password, role: 'landlord' })
+  const p = await post('landlord/properties', { name: 'Oak Ridge', unit: 'A', address: '1 Oak Avenue' })
+  const path = 'landlord/properties/' + p._id
+  const month = new Date().toLocaleDateString('sv-SE').slice(0, 7)
+  const lease = await post(path + '/lease', { version: p.__v, start: month, name: 'Jane', email: 'jane@example.com', rent: '890', dueDay: 28 })
+  await post(path + '/payment', { version: lease.__v, leaseId: lease.leases[0]._id, month, date: month + '-01', amount: '600', method: 'Cash' })
+  await page.goto('/dashboard/landlord#tenants')
+  await button(page, 'Invite tenant').click()
+  await button(page.getByRole('dialog'), 'Invite tenant').click()
+  const link = await page.getByLabel('Invitation link').inputValue()
+  await button(page, 'Close').click()
+  const tenant = await browser.newPage({ viewport: { width: 375, height: 812 } })
+  const admin = await browser.newPage()
+  try {
+    await tenant.goto(link)
+    await tenant.getByText('Create tenant account').click()
+    await tenant.getByLabel('Full name').fill('Jane')
+    await tenant.getByLabel('Email address').fill('jane@example.com')
+    await tenant.locator('#password').fill(password)
+    await tenant.locator('#confirm').fill(password)
+    await button(tenant, 'Create account').click()
+    await button(tenant, 'Accept invitation').click()
+    await expect(tenant.locator('.ld-stats')).toContainText('$290.00')
+    await menu(tenant, 'Rent history').click()
+    const download = tenant.waitForEvent('download')
+    await tenant.getByText('Download PDF').click()
+    const pdf = await download
+    expect((await readFile(await pdf.path())).toString('ascii', 0, 5)).toBe('%PDF-')
+    await menu(tenant, 'Maintenance').click()
+    await button(tenant, 'New request').click()
+    await tenant.getByLabel('Request title').fill('Water leak')
+    await tenant.getByLabel('Description').fill('Kitchen sink is leaking')
+    await button(tenant, 'Submit request').click()
+    await expect(tenant.getByText('Water leak')).toBeVisible()
+    await page.reload()
+    await menu(page, 'Maintenance').click()
+    await button(page, 'Update request').click()
+    await page.getByLabel('Response to tenant').fill('Repair completed today')
+    await page.getByRole('dialog').getByLabel('Status').selectOption('Resolved')
+    await button(page, 'Save request').click()
+    await expect(page.getByRole('dialog')).toBeHidden()
+    await tenant.reload()
+    await expect(tenant.getByText('Repair completed today')).toBeVisible()
+    await admin.goto(origin + '/login')
+    await admin.getByLabel('Email address').fill('manager@example.com')
+    await admin.locator('#password').fill(process.env.RENTORA_TEST_ADMIN)
+    await button(admin, 'Log in').click()
+    await menu(admin, 'Users').click()
+    await admin.getByLabel('Search').fill('jane@example.com')
+    await button(admin, 'Suspend').click()
+    await admin.getByLabel('Reason for change').fill('Account review')
+    await button(admin, 'Suspend account').click()
+    await expect(button(admin, 'Restore')).toBeVisible()
+    await tenant.reload()
+    await expect(tenant).toHaveURL(origin + '/login')
+    await button(admin, 'Restore').click()
+    await admin.getByLabel('Reason for change').fill('Review complete')
+    await button(admin, 'Restore account').click()
+    await expect(button(admin, 'Suspend')).toBeVisible()
+  } finally {
+    await tenant.close()
+    await admin.close()
+  }
+})

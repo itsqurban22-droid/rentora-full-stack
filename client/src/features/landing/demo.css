@@ -1,0 +1,34 @@
+body:has(dialog[open]) { overflow: hidden; }
+dialog { padding: 0; border: 0; border-radius: 22px; width: min(92%, 465px); color: var(--ink); }
+dialog::backdrop { background: #04143291; backdrop-filter: blur(5px); }
+.demo { padding: clamp(20px, 5vw, 32px); position: relative; }
+.demo .close { position: absolute; right: 14px; top: 14px; }
+.demo-tag { color: var(--blue); font-size: 14px; font-weight: 650; }
+.demo h2 { margin: 12px 0 20px; font-size: 30px; outline: none; }
+.demo p { font-size: 14px; margin: 18px 0; }
+.demo small { display: block; color: var(--body); margin-top: 20px; line-height: 1.5; }
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+.choice svg { color: var(--blue); }
+.choice svg:last-child { margin-left: auto; }
+.choice:hover { background: #f4f8ff; border-color: var(--blue); }
+.demo .switch { width: 100%; }
+.demo .switch button { flex: 1; text-transform: capitalize; }
+.balance, .receipt { display: grid; gap: 5px; font-size: 14px; padding: 16px; border-radius: 12px; background: #f2f7ff; }
+.balance { margin: 20px 0 6px; }
+.balance strong { font: 800 25px var(--heading); }
+.ledger-row { display: grid; grid-template-columns: 1fr .9fr auto; border-bottom: 1px solid var(--line); align-items: center; min-height: 56px; font-size: 14px; }
+.ledger-row .button, .receipt-button { padding-inline: 12px; font-size: 13px; min-height: 36px; }
+.paid { display: flex; gap: 4px; color: #08724e; }
+.receipt-button { color: var(--blue); padding-right: 0; font-weight: 600; }
+.receipt-button:hover { text-decoration: underline; }
+.receipt { font-size: 13px; margin-top: 8px; }

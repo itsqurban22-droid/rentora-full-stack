@@ -1,0 +1,113 @@
+.auth-page { min-height: 100dvh; display: grid; grid-template-columns: 44% 1fr; }
+.auth-photo {
+  margin: 18px 0 18px 18px;
+  border-radius: 25px;
+  position: relative;
+  background-position: 66% center;
+  background-size: cover;
+  overflow: hidden;
+}
+.auth-photo > div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(30px, 4.3vw, 78px);
+  background: linear-gradient(transparent 28%, #05143133 55%, #021637f7 100%);
+  color: white;
+}
+.auth-photo strong { font: 800 clamp(36px, 3.7vw, 68px)/1.1 var(--heading); letter-spacing: -.05em; }
+.auth-photo p { max-width: 380px; color: #edf5ff; margin-top: 18px; font-size: 17px; }
+.auth-panel { display: flex; flex-direction: column; padding: 32px clamp(36px, 5vw, 104px); }
+.auth-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.auth-top > a:not(.brand), .account section > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--body);
+  font-weight: 550;
+}
+.auth-top > a:hover, .account section > a:hover { color: var(--blue); }
+.auth-content { width: min(100%, 444px); margin: auto; padding-block: 44px 24px; }
+.auth-content h1, .account h1 {
+  margin: 0 0 10px;
+  font-size: clamp(30px, 2.65vw, 42px);
+  line-height: 1.18;
+  letter-spacing: -.045em;
+}
+.auth-content p { margin-bottom: 24px; font-size: 15px; overflow-wrap: anywhere; }
+.auth-content form { display: grid; gap: 17px; }
+.auth-content a, .loading a { font-weight: 600; color: var(--blue); }
+.auth-content a:hover, .loading a:hover { text-decoration: underline; }
+.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.input-box, .role-picker label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-inline: 14px;
+  min-height: 49px;
+  color: #71839d;
+  border: 1px solid #d4deeb;
+  border-radius: 10px;
+}
+.input-box:focus-within, .role-picker label:has(:focus-visible) {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #185bf418;
+}
+.input-box input { width: 100%; min-width: 0; height: 45px; border: 0; font: inherit; color: var(--ink); outline: 0; padding: 0; }
+.input-box input::placeholder { color: #76859c; font-size: 15px; }
+.input-box .icon-button { margin-right: -8px; flex-shrink: 0; }
+.role-picker { display: flex; gap: 12px; padding: 0; margin: 0 0 4px; border: 0; min-width: 0; }
+.role-picker legend, .role-picker input { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; }
+.role-picker label { flex: 1; min-height: 55px; font-size: 15px; color: var(--body); cursor: pointer; text-transform: capitalize; font-weight: 600; }
+.role-picker span { display: grid; place-items: center; margin-left: auto; border: 1px solid #c9d6e7; border-radius: 50%; width: 17px; height: 17px; color: white; }
+.role-picker label:has(:checked) { color: var(--blue); background: #f2f7ff; border-color: currentColor; }
+.role-picker input:checked ~ span { background: var(--blue); border-color: var(--blue); }
+.auth-content .button { margin-top: 5px; width: 100%; min-height: 50px; text-decoration: none; color: white; }
+.auth-content .button:disabled { opacity: .65; cursor: default; }
+.forgot { justify-self: end; font-size: 14px; }
+.auth-switch { font-size: 14px; text-align: center; color: var(--body); margin-top: 23px; }
+.auth-content [role=alert], .account [role=alert] { color: #a02435; line-height: 1.5; background: #fff1f3; font-size: 14px; border-radius: 8px; padding: 12px; }
+.confirmation { display: grid; gap: 16px; justify-items: start; }
+.confirmation > svg { color: #07865e; }
+.confirmation p, .confirmation h1 { margin: 0; }
+.account, .loading { min-height: 100dvh; background: #f3f8ff; padding-block: 24px; }
+.loading { text-align: center; padding-top: 25vh; }
+.account .button { font-size: 14px; min-height: 42px; padding-inline: 16px; }
+.account section {
+  background: white;
+  width: min(90%, 610px);
+  margin: 10vh auto 0;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 16px 55px #0925530c;
+  padding: clamp(22px, 4vw, 46px);
+  overflow-wrap: anywhere;
+}
+.account h1 { margin-top: 24px; }
+.account dl { margin-block: 24px; }
+.account dl div { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; padding-block: 16px; border-top: 1px solid var(--line); }
+.account dt { color: var(--body); flex-shrink: 0; }
+.account dd { margin: 0; text-align: right; font-weight: 600; }
+
+@media (max-width: 920px) {
+  .auth-page { grid-template-columns: 38% 1fr; }
+  .auth-panel { padding-inline: 28px; }
+  .auth-photo strong { font-size: 3.4vw; }
+}
+@media (max-width: 760px) {
+  .auth-page { display: block; }
+  .auth-panel { min-height: 100dvh; padding: 24px 6%; }
+  .auth-photo { display: none; }
+  .auth-top > a:not(.brand) { font-size: 13px; }
+  .auth-content { padding-block: 42px; }
+  .role-picker label { gap: 7px; padding-inline: 10px; font-size: 14px; }
+}
+@media (max-width: 360px) {
+  .role-picker { gap: 8px; }
+  .role-picker label { padding-inline: 7px; gap: 5px; font-size: 13px; }
+  .account dl div { flex-direction: column; }
+  .account dd { text-align: left; }
+}

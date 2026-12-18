@@ -1,0 +1,49 @@
+.portal .ld-heading select, .portal .ld-filter input[type=month] {
+  color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 10px;
+  max-width: 100%; padding: 12px; font: inherit; font-weight: 550;
+}
+.portal .ld-heading select { width: min(100%, 340px); }
+.portal .ld-filter input[type=month] { width: auto; }
+.portal .ld-filter { flex-wrap: wrap; }
+.portal .ld-filter label { min-width: 0; }
+.portal .ld-filter select { width: auto; }
+.portal .ld-status.unpaid { background: #fff1d7; color: #925102; }
+.portal .ld-status.suspended { background: #ffecef; color: #b0223a; }
+.portal .ld-status.resolved { color: #047351; }
+.portal .ld-box > .ld-between { flex-wrap: wrap; }
+.portal .ld-empty h2 { color: var(--ink); }
+.portal .ld-empty p { max-width: 450px; }
+.portal .ld-welcome img { object-position: 70% center; }
+.portal .ld-welcome > div { width: min(65%, 560px); }
+.portal .ld-welcome .ld-link { margin-top: 15px; }
+.portal .ld-grid { align-items: stretch; }
+.portal .ld-unit { align-content: start; }
+.portal [role=alert] { color: #a02435; padding: 12px; background: #fff1f3; border-radius: 10px; }
+.portal .ld-unit p { display: block; white-space: pre-wrap; }
+.portal-list { display: grid; align-content: start; }
+.portal-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 19px 23px; }
+.portal-row + .portal-row { border-top: 1px solid var(--line); }
+.portal-row small { margin-top: 5px; }
+.portal-row > div:first-child { min-width: 0; flex: 1 1 155px; }
+.portal-row > div:last-child { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.portal-row .ld-link { min-height: 32px; }
+.portal details { border: 0; }
+.portal summary { font-size: 14px; padding: 8px 0; }
+.portal details p { padding: 10px 0; }
+.portal-kicker { font-size: 12px; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: .08em; }
+.invitation { display: grid; place-items: center; min-height: 100dvh; background: #edf4ff; padding: 18px; }
+.invitation section { display: grid; gap: 18px; background: white; padding: clamp(22px,5vw,44px); width: min(100%,510px); border-radius: 22px; overflow-wrap: anywhere; box-shadow: 0 18px 50px #1239650c; }
+.invitation h1 { font-size: 31px; letter-spacing: -.04em; margin: 10px 0 0; }
+.invitation .ld-link { justify-self: center; }
+@media (max-width: 980px) {
+  .portal .ld-links { grid-template-columns: repeat(4,1fr); }
+  .portal .ld-profile small { display: block; font-size: 11px; max-width: 42vw; }
+  .portal .ld-profile { display: flex; flex-direction: column-reverse; align-items: end; }
+}
+@media (max-width: 600px) {
+  .portal .ld-links a { white-space: normal; text-align: center; font-size: 11px; }
+  .portal .ld-welcome > div { width: 100%; }
+  .portal-row { padding: 16px; }
+  .portal .ld-filter select { width: 100%; }
+  .portal .ld-heading select { width: 100%; }
+}

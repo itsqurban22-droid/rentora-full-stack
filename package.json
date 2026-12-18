@@ -1,0 +1,18 @@
+{
+  "name": "rental-management",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "npm start -w server",
+    "dev": "node dev.js",
+    "build": "npm run build -w client",
+    "preview": "npm run preview -w client",
+    "test": "npm test -w server && npm test -w client && node --test server/tests/production.test.js",
+    "admin:create": "npm run admin:create -w server --"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ]
+}
